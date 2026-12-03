@@ -1,0 +1,9 @@
+360f28248fd6358451b2cd076096ffd179acc1c35fbe8cfde6de86c8f73e8546 *modified-files/apps/readest-app/src-tauri/plugins/tauri-plugin-native-bridge/android/src/main/AndroidManifest.xml
+d9e539499c04bde28202ff908890173a77069fa1ad3819ab8ff854aa3f78dd46 *modified-files/apps/readest-app/src-tauri/plugins/tauri-plugin-native-bridge/android/src/main/java/AnkiHelperLookup.kt
+10a30e53926535d4ecbae49750b13d5c524c54ce8d7ba0e7134e3469d4bf3d5c *modified-files/apps/readest-app/src-tauri/plugins/tauri-plugin-native-bridge/android/src/main/java/NativeBridgePlugin.kt
+72f7aa332a06bc330221a955c54dbe4bef185c40f4a142d789b3ff6ac39817a5 *modified-files/apps/readest-app/src-tauri/plugins/tauri-plugin-native-bridge/android/src/test/java/AnkiHelperLookupTest.kt
+2ba91c9b03c6855efb5b0a44ba23878d299322d1801a53c8fcfe9c9d4a3e818f *modified-files/apps/readest-app/src-tauri/plugins/tauri-plugin-native-bridge/src/models.rs
+bac19128d1bc3d88b67e02f27f02b746f599737720ce10923546381d585704f4 *modified-files/apps/readest-app/src/__tests__/components/annotator/AnnotatorLookupSurfaces.test.tsx
+cb3f210bd8449d129a06a501122e9eda76f1c5b0e0aaa2898ced89e9272f71cc *modified-files/apps/readest-app/src/__tests__/services/dictionaries/systemDictionary.test.ts
+a263dd4cdb0d04f9ce5f2fd40a0904c7edddaecc8947b7f698fc1508fff289b6 *modified-files/apps/readest-app/src/app/reader/components/annotator/Annotator.tsx
+681bd5edb3f832431da81909104e62fe637244e92a280fb63268335cb167dff2 *modified-files/apps/readest-app/src/services/dictionaries/systemDictionary.ts
