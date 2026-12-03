@@ -18,11 +18,11 @@ jobs:
         with:
           path: build-kit
 
-      - name: Checkout Readest v0.12.26 with submodules
+      - name: Checkout Readest 67b1641 with submodules
         uses: actions/checkout@v4
         with:
           repository: readest/readest
-          ref: v0.12.26
+          ref: 67b1641b0b8897c0f18b0574f0e19aee91110c67
           path: readest
           submodules: recursive
           fetch-depth: 1
