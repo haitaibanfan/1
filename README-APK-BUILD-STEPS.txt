@@ -4,9 +4,9 @@
 
 它会构建：
 
-- Readest 官方 `v0.12.26` 完整源码（含子模块）
+- Readest 官方 main 快照，锁定提交 `67b1641b0b8897c0f18b0574f0e19aee91110c67`（含子模块）
 - 加上我们已经做好的改动：系统词典调用 Anki 划词助手时传入“整句 + 目标词”
-- 输出一个 **debug APK**，可安装到自己手机测试
+- 输出一个 **release APK**，体积接近官方版（约 50–80MB），可安装到自己手机测试
 
 ---
 
@@ -52,7 +52,7 @@ modified-files/...
 
 1. 在仓库页面点顶部的 `Actions` 标签。
 2. 如果页面提示 `Enable workflows`，点绿色按钮启用。
-3. 左侧选择 `Build Readest AnkiHelper Debug APK`。
+3. 左侧选择 `Build Readest AnkiHelper Release APK`。
 4. 右侧点 `Run workflow` → 再点绿色的 `Run workflow`。
 5. 等待构建完成，通常需要 20～60 分钟。
 
@@ -63,12 +63,12 @@ modified-files/...
 1. 构建完成后，进入这次运行的详情页面。
 2. 页面底部 `Artifacts` 区域会有一个文件：
    ```text
-   readest-ankihelper-debug-apk
+   readest-ankihelper-release-apk
    ```
 3. 点击下载，会得到一个 zip。
 4. 解压这个 zip，得到：
    ```text
-   readest-ankihelper-debug.apk
+   readest-ankihelper-release.apk
    ```
 
 ---
@@ -103,13 +103,21 @@ modified-files/...
 .github/workflows/build-android-debug.yml
 ```
 
+### 问：之前构建报 `module-not-found` 或 `Annotator.tsx`，现在修好了吗？
+
+答：已修好。旧脚本错误地锁定了发布标签 `v0.12.26`，但本地改动基于 2026-12-03 10:50 的 main 提交 `67b1641`。请把仓库里的 `.github/workflows/build-android-debug.yml` 替换成新版，再重新运行。
+
+### 问：为什么之前生成的 APK 有 600MB？
+
+答：旧脚本打的是 debug 包，保留了大量原生库调试符号，也没有启用代码压缩。新版已改为 release 构建，会在云端临时生成一个签名文件并对 release APK 签名，体积应回落到 50–80MB 左右。
+
 ### 问：构建失败怎么办？
 
 答：点开失败的那次运行，拉到最下面看红色错误日志。把最后 20 行截图发给我即可。
 
 ### 问：为什么不能用官方安装包直接覆盖？
 
-答：这是 debug 签名 APK，和官方签名不同。Android 不允许不同签名的同包名应用直接覆盖，需先卸载官方版。
+答：这是构建时临时生成的 release 签名 APK，和官方签名不同。Android 不允许不同签名的同包名应用直接覆盖，需先卸载官方版。
 
 ### 问：APK 会过期吗？
 

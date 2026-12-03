@@ -1,4 +1,4 @@
-name: Build Readest AnkiHelper Debug APK
+name: Build Readest AnkiHelper Release APK
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   build:
-    name: Build arm64 debug APK
+    name: Build arm64 release APK
     runs-on: ubuntu-latest
     timeout-minutes: 120
 
@@ -18,11 +18,11 @@ jobs:
         with:
           path: build-kit
 
-      - name: Checkout Readest v0.12.26 with submodules
+      - name: Checkout Readest 67b1641 with submodules
         uses: actions/checkout@v4
         with:
           repository: readest/readest
-          ref: v0.12.26
+          ref: 67b1641b0b8897c0f18b0574f0e19aee91110c67
           path: readest
           submodules: recursive
           fetch-depth: 1
@@ -96,24 +96,38 @@ jobs:
           pnpm tauri icon ../../data/icons/readest-book.png
           git checkout -- src-tauri/gen/android || true
 
-      - name: Build debug APK (arm64)
+      - name: Generate debug keystore for signed release APK
+        run: |
+          set -euo pipefail
+          KEYSTORE="$RUNNER_TEMP/readest-debug.jks"
+          keytool -genkeypair -v \
+            -keystore "$KEYSTORE" -storepass readest123 -keypass readest123 \
+            -alias readest -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Readest AnkiHelper, OU=Dev, O=Dev, L=NA, ST=NA, C=US" >/dev/null
+          cat > readest/apps/readest-app/src-tauri/gen/android/keystore.properties <<EOF
+          keyAlias=readest
+          password=readest123
+          storeFile=$KEYSTORE
+          EOF
+
+      - name: Build release APK (arm64)
         working-directory: readest/apps/readest-app
         env:
           NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/28.2.13676358
-        run: pnpm tauri android build --debug -t aarch64
+        run: pnpm tauri android build -t aarch64
 
       - name: Collect APK
         run: |
           set -euo pipefail
-          APK=$(find readest/apps/readest-app/src-tauri/gen/android/app/build/outputs/apk -type f -name '*-debug.apk' | head -n 1)
+          APK=$(find readest/apps/readest-app/src-tauri/gen/android/app/build/outputs/apk -type f -path '*/universal/release/*.apk' | head -n 1)
           test -n "$APK"
-          cp "$APK" readest-ankihelper-debug.apk
-          ls -lh readest-ankihelper-debug.apk
+          cp "$APK" readest-ankihelper-release.apk
+          ls -lh readest-ankihelper-release.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: readest-ankihelper-debug-apk
-          path: readest-ankihelper-debug.apk
+          name: readest-ankihelper-release-apk
+          path: readest-ankihelper-release.apk
           retention-days: 14
           if-no-files-found: error
